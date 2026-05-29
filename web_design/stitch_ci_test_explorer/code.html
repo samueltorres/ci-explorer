@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard - PRP CI Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0b1326",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffddb8",
+                        "outline": "#87929a",
+                        "background": "#0b1326",
+                        "tertiary": "#ffc176",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-tertiary": "#472a00",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-surface": "#dae2fd",
+                        "outline-variant": "#3e484f",
+                        "on-primary-container": "#004965",
+                        "surface-container-high": "#222a3d",
+                        "on-secondary": "#233143",
+                        "on-background": "#dae2fd",
+                        "tertiary-container": "#f1a02b",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "surface-bright": "#31394d",
+                        "secondary": "#b9c8de",
+                        "primary-container": "#38bdf8",
+                        "surface-container": "#171f33",
+                        "primary": "#8ed5ff",
+                        "on-primary-fixed": "#001e2c",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#bdc8d1",
+                        "on-tertiary-container": "#613b00",
+                        "on-primary": "#00354a",
+                        "tertiary-fixed-dim": "#ffb960",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "inverse-primary": "#00668a",
+                        "inverse-on-surface": "#283044",
+                        "primary-fixed": "#c4e7ff",
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "on-error": "#690005",
+                        "secondary-container": "#39485a",
+                        "surface-tint": "#7bd0ff",
+                        "on-primary-fixed-variant": "#004c69",
+                        "inverse-surface": "#dae2fd",
+                        "surface-variant": "#2d3449",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "stack-xs": "4px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "code-sm": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "code-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-caps": ["11px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "code-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for dense lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3e484f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #87929a;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased overflow-hidden h-screen w-screen flex">
+<!-- Shared Component: SideNavBar -->
+<nav class="bg-surface-container-lowest text-primary font-body-md text-body-md fixed h-full w-[240px] left-0 top-0 border-r border-outline-variant flex flex-col py-gutter z-50">
+<!-- Header -->
+<div class="px-gutter mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container" style="font-size: 20px;">memory</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">PRP CI Explorer</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-80 mt-0.5">CI/CD Intelligence</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-gutter mb-6">
+<button class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-2 px-4 rounded hover:bg-primary-fixed-dim transition-colors duration-150 flex items-center justify-center gap-2 active:opacity-80">
+<span class="material-symbols-outlined" style="font-size: 16px;">sync</span>
+                Refresh Metrics
+            </button>
+</div>
+<!-- Primary Navigation -->
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-1 px-2">
+<!-- Active Item -->
+<li>
+<a class="bg-surface-container-high text-primary border-l-4 border-primary flex items-center gap-3 px-3 py-2 rounded-r transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined fill" style="font-size: 20px;">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<!-- Inactive Items -->
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container flex items-center gap-3 px-3 py-2 ml-[4px] rounded transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">biotech</span>
+<span>Tests</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container flex items-center gap-3 px-3 py-2 ml-[4px] rounded transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">query_stats</span>
+<span>Test Detail</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container flex items-center gap-3 px-3 py-2 ml-[4px] rounded transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings_input_component</span>
+<span>Fixtures</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-auto pt-6 px-2 border-t border-outline-variant mx-gutter">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container flex items-center gap-3 px-3 py-2 rounded transition-colors duration-150 text-body-sm font-body-sm" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">menu_book</span>
+<span>Documentation</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container flex items-center gap-3 px-3 py-2 rounded transition-colors duration-150 text-body-sm font-body-sm" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">support_agent</span>
+<span>Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col ml-[240px] w-[calc(100%-240px)] h-full relative">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-surface-dim text-primary font-label-caps text-label-caps docked w-full sticky top-0 z-40 border-b border-outline-variant flex items-center justify-between h-14 px-container-padding shrink-0">
+<div class="flex items-center gap-8 h-full">
+<span class="font-headline-md text-headline-md font-black text-on-surface tracking-tight">PRP CI Explorer</span>
+<nav class="hidden md:flex h-full">
+<ul class="flex h-full gap-6">
+<li class="h-full flex items-center">
+<a class="text-primary font-bold border-b-2 border-primary h-full flex items-center hover:text-primary transition-colors cursor-pointer px-1" href="#">All Pipelines</a>
+</li>
+<li class="h-full flex items-center">
+<a class="text-on-surface-variant h-full flex items-center border-b-2 border-transparent hover:text-primary transition-colors cursor-pointer px-1" href="#">Nightly</a>
+</li>
+<li class="h-full flex items-center">
+<a class="text-on-surface-variant h-full flex items-center border-b-2 border-transparent hover:text-primary transition-colors cursor-pointer px-1" href="#">Staging</a>
+</li>
+</ul>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar Placeholder (Left aligned per JSON intent, but visually trailing here for balance if left wasn't strictly enforced on placement, assuming standard layout. JSON says "on_left" for search_bar, let's inject it next to nav) -->
+<div class="hidden lg:flex items-center bg-surface-container-low border border-outline-variant rounded px-3 py-1.5 mr-4 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2">search</span>
+<input class="bg-transparent border-none text-body-sm font-body-sm text-on-surface focus:ring-0 p-0 w-[200px] placeholder:text-on-surface-variant/50 outline-none" placeholder="Search tests, suites..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1 rounded-full hover:bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1 rounded-full hover:bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-[1px] h-6 bg-outline-variant mx-2"></div>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps py-1.5 px-3 rounded hover:bg-primary transition-colors cursor-pointer flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                    Run Suite
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline ml-2 overflow-hidden shrink-0">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt0ln2rvjv9llBVd0Asx3uWRZPRc8bTQuCnDwltklT1O9-3IH2TOFI2BiDLRMdYqv0GnQw2bKFOz3xz8HCgGQkyCCqvHbUY_HPYgGcj9OTtgRwS1hRgwGQSALO_IT13j4wmeWZJ8XNMxqAWBv_577fcFuyTV1nv5725s6QwExcvrmh7mx4Ki3y9SPOO_lfpoKrPPHwHjFujogDngqg8kYKDStwGrc1YG82ZXHTLY0iE4TovzY25lshXoIusSucQ5ClubehL3aWriA"/>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 overflow-y-auto p-container-padding pb-32">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Suite Health Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time metrics for primary integration pipelines.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container rounded p-1 border border-outline-variant">
+<button class="px-3 py-1 font-label-caps text-label-caps bg-surface-variant text-on-surface rounded shadow-sm">Last 24h</button>
+<button class="px-3 py-1 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">7d</button>
+<button class="px-3 py-1 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">30d</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-stack-md">
+<!-- Metrics Row (Cols 1-3 each) -->
+<div class="lg:col-span-3 bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between hover:bg-surface-container transition-colors duration-200">
+<div class="flex items-start justify-between mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Overall Pass Rate</span>
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface mb-1">92.4%</div>
+<div class="flex items-center gap-1 font-code-sm text-code-sm text-primary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+1.2% vs yesterday</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-3 bg-surface-container-low border border-outline-variant border-l-[3px] border-l-error rounded-lg p-4 flex flex-col justify-between hover:bg-surface-container transition-colors duration-200">
+<div class="flex items-start justify-between mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Test-Owned Failures</span>
+<span class="material-symbols-outlined text-error text-[20px]">bug_report</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface mb-1">4.1%</div>
+<div class="flex items-center gap-1 font-code-sm text-code-sm text-error">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+0.8% regression</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-3 bg-surface-container-low border border-outline-variant border-l-[3px] border-l-tertiary-container rounded-lg p-4 flex flex-col justify-between hover:bg-surface-container transition-colors duration-200">
+<div class="flex items-start justify-between mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Fixture-Impacted</span>
+<span class="material-symbols-outlined text-tertiary-container text-[20px]">build_circle</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface mb-1">2.0%</div>
+<div class="flex items-center gap-1 font-code-sm text-code-sm text-tertiary-container">
+<span class="material-symbols-outlined text-[14px]">trending_flat</span>
+<span>Stable</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-3 bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between hover:bg-surface-container transition-colors duration-200">
+<div class="flex items-start justify-between mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Total Runtime (p95)</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">timer</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface mb-1">45m 12s</div>
+<div class="flex items-center gap-1 font-code-sm text-code-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>-2m 30s improvement</span>
+</div>
+</div>
+</div>
+<!-- Middle Row: Chart & Worst Fixtures -->
+<div class="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface">Suite Health Trend</h3>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface text-[18px]">more_vert</button>
+</div>
+<div class="flex-1 relative min-h-[200px] flex items-end gap-1 pb-6 border-b border-outline-variant/30">
+<!-- Simulated Bar Chart/Trend -->
+<div class="w-full flex items-end justify-between h-[150px] px-2 gap-1 relative">
+<!-- Y-Axis labels (simulated) -->
+<div class="absolute left-0 bottom-0 top-0 w-8 flex flex-col justify-between text-on-surface-variant/50 font-code-sm text-[10px] -ml-6">
+<span>100</span><span>75</span><span>50</span><span>25</span>
+</div>
+<!-- Bars (Green = Pass, Red = Fail stack) -->
+<script>
+                                for(let i=0; i<40; i++) {
+                                    let passH = Math.floor(Math.random() * 20) + 70; // 70-90%
+                                    let failH = Math.floor(Math.random() * 10);
+                                    let amberH = 100 - passH - failH;
+                                    
+                                    // Injecting simple inline blocks for visualization
+                                    document.write(`
+                                        <div class="flex-1 flex flex-col justify-end gap-[1px] h-full group relative">
+                                            <div class="w-full bg-error rounded-t-[1px] opacity-80 hover:opacity-100 transition-opacity" style="height: ${failH}%"></div>
+                                            <div class="w-full bg-tertiary-container opacity-60" style="height: ${amberH}%"></div>
+                                            <div class="w-full bg-primary-fixed-dim rounded-b-[1px] opacity-80 hover:opacity-100 transition-opacity" style="height: ${passH}%"></div>
+                                            <div class="absolute bottom-[-20px] left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-code-sm text-[9px] text-on-surface-variant transition-opacity whitespace-nowrap bg-surface-container px-1 rounded z-10 border border-outline-variant">
+                                                Build #${10400 + i}
+                                            </div>
+                                        </div>
+                                    `);
+                                }
+                            </script>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-center gap-6 font-code-sm text-code-sm text-on-surface-variant">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span> Passed</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error"></span> Failed</div>
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span> Flaky/Fixture</div>
+</div>
+</div>
+<div class="lg:col-span-4 bg-surface-container-low border border-outline-variant rounded-lg p-0 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-highest/30">
+<h3 class="font-label-caps text-label-caps text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container">warning</span>
+                            Worst Fixtures
+                        </h3>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col divide-y divide-outline-variant/50">
+<li class="p-3 hover:bg-surface-container transition-colors flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary transition-colors">db-seed-v2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Timeout on teardown</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps bg-error-container text-on-error-container px-2 py-0.5 rounded">42 fails</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-1">Impact: High</span>
+</div>
+</li>
+<li class="p-3 hover:bg-surface-container transition-colors flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary transition-colors">auth-mock-server</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Connection refused</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface px-2 py-0.5 rounded">18 fails</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-1">Impact: Med</span>
+</div>
+</li>
+<li class="p-3 hover:bg-surface-container transition-colors flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary transition-colors">redis-cache-cluster</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">OOM Killed</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface px-2 py-0.5 rounded">11 fails</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-1">Impact: Med</span>
+</div>
+</li>
+<li class="p-3 hover:bg-surface-container transition-colors flex items-center justify-between group cursor-pointer">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary transition-colors">s3-bucket-emulator</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Stale locks</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface px-2 py-0.5 rounded">7 fails</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant mt-1">Impact: Low</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Row: Regressions Table -->
+<div class="lg:col-span-12 bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden flex flex-col mt-2">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-highest/30">
+<h3 class="font-label-caps text-label-caps text-on-surface">Recent Regressions</h3>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-[16px] text-on-surface-variant">filter_list</span>
+<input class="bg-surface-container border border-outline-variant rounded pl-8 pr-3 py-1 text-code-sm font-code-sm text-on-surface focus:border-primary outline-none w-[200px]" placeholder="Filter tests..." type="text"/>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-surface-container border-b border-outline-variant">
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant font-medium w-10">Status</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant font-medium">Test ID / Path</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant font-medium">Failure Rate</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant font-medium">Δ vs 7d</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant font-medium">Last Run</th>
+<th class="px-4 py-3 font-label-caps text-label-caps text-on-surface-variant font-medium text-right w-20">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-body-sm text-body-sm">
+<tr class="hover:bg-surface-variant transition-colors group cursor-pointer">
+<td class="px-4 py-2">
+<div class="w-2.5 h-2.5 rounded-full bg-error shadow-[0_0_8px_rgba(255,180,171,0.4)]"></div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface truncate max-w-[350px]">tests/e2e/checkout_flow_test.go:TestGuestCheckout</span>
+<span class="text-on-surface-variant text-[10px] mt-0.5">Team: Payment Ops</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium">85%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 85%"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 font-code-sm text-error flex items-center gap-1 mt-1.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> 42%
+                                    </td>
+<td class="px-4 py-2 text-on-surface-variant font-code-sm">12m ago</td>
+<td class="px-4 py-2 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant transition-colors group cursor-pointer bg-surface-container-highest/10">
+<td class="px-4 py-2">
+<div class="w-2.5 h-2.5 rounded-full bg-error shadow-[0_0_8px_rgba(255,180,171,0.4)]"></div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface truncate max-w-[350px]">src/api/handlers/user_profile.spec.ts:updateProfile</span>
+<span class="text-on-surface-variant text-[10px] mt-0.5">Team: Identity</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium">62%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 62%"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 font-code-sm text-error flex items-center gap-1 mt-1.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> 31%
+                                    </td>
+<td class="px-4 py-2 text-on-surface-variant font-code-sm">45m ago</td>
+<td class="px-4 py-2 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant transition-colors group cursor-pointer">
+<td class="px-4 py-2">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary-container shadow-[0_0_8px_rgba(241,160,43,0.4)]"></div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface truncate max-w-[350px]">pkg/services/billing/invoice_generator_test.go</span>
+<span class="text-on-surface-variant text-[10px] mt-0.5">Team: Core Infra</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium">28%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 28%"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 font-code-sm text-tertiary-container flex items-center gap-1 mt-1.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> 15%
+                                    </td>
+<td class="px-4 py-2 text-on-surface-variant font-code-sm">1h ago</td>
+<td class="px-4 py-2 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-variant transition-colors group cursor-pointer bg-surface-container-highest/10">
+<td class="px-4 py-2">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary-container shadow-[0_0_8px_rgba(241,160,43,0.4)]"></div>
+</td>
+<td class="px-4 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-code-md text-on-surface truncate max-w-[350px]">ui/components/datagrid.test.tsx:sortBehavior</span>
+<span class="text-on-surface-variant text-[10px] mt-0.5">Team: Frontend Core</span>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-medium">14%</span>
+<div class="w-16 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 14%"></div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2 font-code-sm text-tertiary-container flex items-center gap-1 mt-1.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> 10%
+                                    </td>
+<td class="px-4 py-2 text-on-surface-variant font-code-sm">2h ago</td>
+<td class="px-4 py-2 text-right">
+<button class="text-primary hover:bg-primary/10 p-1.5 rounded transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

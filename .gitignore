@@ -141,3 +141,21 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Go build/test artifacts
+*.test
+*.prof
+*.cover
+coverage.out
+cpu.out
+mem.out
+trace.out
+
+# Go binaries commonly produced by local builds
+/ci-explorer
+/mockdata
+/bin/
+
+# Project-local Go caches
+/.cache/go-build/
+/.cache/go-mod/

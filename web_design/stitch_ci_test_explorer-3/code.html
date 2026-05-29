@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Test Detail - PRP CI Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#0b1326",
+                    "on-secondary-container": "#a7b6cc",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffddb8",
+                    "outline": "#87929a",
+                    "background": "#0b1326",
+                    "tertiary": "#ffc176",
+                    "surface-container-lowest": "#060e20",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-tertiary": "#472a00",
+                    "error-container": "#93000a",
+                    "secondary-fixed": "#d4e4fa",
+                    "on-surface": "#dae2fd",
+                    "outline-variant": "#3e484f",
+                    "on-primary-container": "#004965",
+                    "surface-container-high": "#222a3d",
+                    "on-secondary": "#233143",
+                    "on-background": "#dae2fd",
+                    "tertiary-container": "#f1a02b",
+                    "on-secondary-fixed": "#0d1c2d",
+                    "surface-bright": "#31394d",
+                    "secondary": "#b9c8de",
+                    "primary-container": "#38bdf8",
+                    "surface-container": "#171f33",
+                    "primary": "#8ed5ff",
+                    "on-primary-fixed": "#001e2c",
+                    "primary-fixed-dim": "#7bd0ff",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#bdc8d1",
+                    "on-tertiary-container": "#613b00",
+                    "on-primary": "#00354a",
+                    "tertiary-fixed-dim": "#ffb960",
+                    "secondary-fixed-dim": "#b9c8de",
+                    "inverse-primary": "#00668a",
+                    "inverse-on-surface": "#283044",
+                    "primary-fixed": "#c4e7ff",
+                    "surface-container-low": "#131b2e",
+                    "on-secondary-fixed-variant": "#39485a",
+                    "on-error": "#690005",
+                    "secondary-container": "#39485a",
+                    "surface-tint": "#7bd0ff",
+                    "on-primary-fixed-variant": "#004c69",
+                    "inverse-surface": "#dae2fd",
+                    "surface-variant": "#2d3449",
+                    "surface-container-highest": "#2d3449",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "stack-xs": "4px",
+                    "stack-sm": "8px",
+                    "container-padding": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "code-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "code-md": [
+                            "JetBrains Mono"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "code-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "14px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "12px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "code-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        
+        .chart-bar {
+            transition: height 0.3s ease, opacity 0.2s ease;
+        }
+        .chart-bar:hover {
+            opacity: 0.8;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="flex bg-surface-dim font-body-md text-body-md text-on-surface antialiased overflow-x-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-gutter bg-surface-container-lowest text-primary font-body-md text-body-md fixed h-full w-[240px] left-0 top-0 border-r border-outline-variant z-50">
+<div class="px-container-padding mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">PRP CI Explorer</h1>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-1">CI/CD Intelligence</p>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center px-container-padding py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-container-padding py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">biotech</span>
+                        Tests
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-container-padding py-3 bg-surface-container-high text-primary border-l-4 border-primary active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+                        Test Detail
+                    </a>
+</li>
+<li>
+<a class="flex items-center px-container-padding py-3 text-on-surface-variant hover:bg-surface-container transition-colors duration-150 active:opacity-80" href="#">
+<span class="material-symbols-outlined mr-3">settings_input_component</span>
+                        Fixtures
+                    </a>
+</li>
+</ul>
+</div>
+<div class="px-container-padding mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full py-2 bg-primary-container text-on-primary-container rounded font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-colors flex items-center justify-center mb-4 active:opacity-80">
+<span class="material-symbols-outlined mr-2 text-[16px]">refresh</span>
+                Refresh Metrics
+            </button>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center py-2 text-on-surface-variant hover:text-primary transition-colors duration-150 active:opacity-80 text-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[18px]">menu_book</span>
+                        Documentation
+                    </a>
+</li>
+<li>
+<a class="flex items-center py-2 text-on-surface-variant hover:text-primary transition-colors duration-150 active:opacity-80 text-sm" href="#">
+<span class="material-symbols-outlined mr-3 text-[18px]">support_agent</span>
+                        Support
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[240px] min-h-screen">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between h-14 px-container-padding bg-surface-dim text-primary font-label-caps text-label-caps docked full-width top-0 sticky z-40 border-b border-outline-variant">
+<div class="flex items-center">
+<h2 class="font-headline-md text-headline-md font-black text-on-surface mr-8 hidden md:block">PRP CI Explorer</h2>
+<!-- Search Bar Placeholder for alignment if search_bar is 'on_left' -->
+<div class="relative w-64 mr-6 hidden lg:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded pl-8 pr-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search tests..." type="text"/>
+</div>
+</div>
+<nav class="hidden md:flex space-x-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer py-4 border-b-2 border-transparent" href="#">All Pipelines</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer py-4 border-b-2 border-transparent" href="#">Nightly</a>
+<a class="text-primary font-bold border-b-2 border-primary py-4 cursor-pointer" href="#">Staging</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button class="hidden sm:block px-3 py-1.5 bg-primary-container text-on-primary-container rounded hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">Run Suite</button>
+<div class="flex items-center space-x-2 border-l border-outline-variant pl-4 ml-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-1">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full ml-2 border border-outline-variant cursor-pointer" data-alt="A small circular avatar placeholder image indicating a user profile icon. The image shows white letters 'Op' on a solid dark blue background. It has a subtle thin gray border around it, fitting a modern, dark-themed developer tool UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABa4EGgKb4qODClWavO6o24YF7C6UNA4kcs2TkNOgtQtV3uatiZLctN-KRy-u_w57RHNDbyoyJhtn2JRGezyx3aNGMJc30qCrCJ7r1hXJIsEgYGxmq5xch6ylE4FYmoJfsQCL0rujCC_Q_DyaWnezgsxEwG64M4KawCVGRcnZ1La9ZheXudHkh5JBoS81AJ_eqKDtX_3249tGuINLw4Rj00H1IAtnLSui-NE-AOWaHxK0klyA7njHhQB-0XHC25aoznKfQqrR9rfk"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-gutter md:p-container-padding overflow-y-auto">
+<!-- Header Section -->
+<div class="mb-stack-md pb-stack-sm border-b border-outline-variant flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded bg-error/20 text-error font-code-sm text-code-sm border border-error/30">FAIL</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-code-md">internal/auth TestLogin</h1>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm max-w-2xl">
+                        Validates user authentication flow against mock OAuth provider. Prone to timeouts during high CI load.
+                    </p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant rounded hover:bg-surface-bright transition-colors text-on-surface font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                        View Logs
+                    </button>
+<button class="px-3 py-1.5 bg-surface-container border border-outline-variant rounded hover:bg-surface-bright transition-colors text-on-surface font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">code</span>
+                        Source
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-md mb-stack-md">
+<!-- History Chart Card -->
+<div class="lg:col-span-8 bg-[#0F172A] border border-[#1E293B] rounded-lg p-stack-md flex flex-col">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">bar_chart</span>
+                        Execution History (Last 30 Days)
+                    </h3>
+<div class="flex-1 flex items-end justify-between h-40 gap-1 mt-auto border-b border-outline-variant pb-2 relative">
+<!-- Y-Axis markers -->
+<div class="absolute left-0 top-0 h-full w-full pointer-events-none flex flex-col justify-between opacity-20">
+<div class="border-b border-outline-variant w-full h-0"></div>
+<div class="border-b border-outline-variant w-full h-0"></div>
+<div class="border-b border-outline-variant w-full h-0"></div>
+</div>
+<!-- Mock Chart Bars -->
+<!-- Success -->
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar relative group" style="height: 100%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-surface-container-highest px-2 py-1 rounded text-[10px] whitespace-nowrap z-10 border border-outline-variant">2m 45s</div>
+</div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 95%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 98%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 102%;"></div>
+<!-- Failure Spike -->
+<div class="w-full bg-error/60 rounded-t-sm chart-bar border-t border-error relative group" style="height: 140%;">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-surface-container-highest px-2 py-1 rounded text-[10px] whitespace-nowrap z-10 border border-error text-error font-code-sm">Timeout</div>
+</div>
+<div class="w-full bg-error/60 rounded-t-sm chart-bar border-t border-error" style="height: 150%;"></div>
+<!-- Recovery -->
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 90%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 92%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 88%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 95%;"></div>
+<!-- Flaky -->
+<div class="w-full bg-tertiary-container/60 rounded-t-sm chart-bar border-t border-tertiary" style="height: 110%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 97%;"></div>
+<div class="w-full bg-error/60 rounded-t-sm chart-bar border-t border-error" style="height: 30%;"></div> <!-- Fast fail -->
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 99%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 101%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 98%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 96%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 103%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 100%;"></div>
+<div class="w-full bg-primary/40 rounded-t-sm chart-bar" style="height: 94%;"></div>
+<div class="w-full bg-error/60 rounded-t-sm chart-bar border-t border-error" style="height: 160%;"></div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-on-surface-variant font-code-sm">
+<span>Jul 01</span>
+<span>Avg: 2m 40s</span>
+<span>Jul 30</span>
+</div>
+</div>
+<!-- Stats Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-stack-md">
+<!-- Metric Card 1 -->
+<div class="bg-[#0F172A] border border-[#1E293B] rounded-lg p-stack-md flex items-center justify-between hover:bg-[#1E293B]/50 transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Pass Rate</p>
+<p class="font-headline-lg text-headline-lg text-on-surface">82.4%</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center border border-error/20">
+<span class="material-symbols-outlined text-error text-[20px]">trending_down</span>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-[#0F172A] border border-[#1E293B] rounded-lg p-stack-md flex items-center justify-between hover:bg-[#1E293B]/50 transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Avg Duration</p>
+<p class="font-headline-lg text-headline-lg text-on-surface">2m 42s</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[20px]">timer</span>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="bg-[#0F172A] border border-[#1E293B] rounded-lg p-stack-md flex flex-col justify-center h-full hover:bg-[#1E293B]/50 transition-colors">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">bug_report</span>
+                             Top Failure Signature
+                         </p>
+<p class="font-code-sm text-code-sm text-error bg-error/5 p-2 rounded border border-error/10 break-all">
+                             context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+                         </p>
+</div>
+</div>
+</div>
+<!-- Bottom Sections Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-md">
+<!-- Recent Attempts Table -->
+<div class="bg-[#0F172A] border border-[#1E293B] rounded-lg flex flex-col overflow-hidden">
+<div class="p-stack-md border-b border-[#1E293B] flex justify-between items-center bg-surface-dim/50">
+<h3 class="font-label-caps text-label-caps text-on-surface">Recent Executions</h3>
+<button class="text-primary hover:text-primary-fixed-dim transition-colors text-sm flex items-center">
+                            View All <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#1E293B] bg-surface-container-lowest/50 font-label-caps text-label-caps text-on-surface-variant">
+<th class="py-2 px-stack-sm w-12 text-center">Status</th>
+<th class="py-2 px-stack-sm">Time</th>
+<th class="py-2 px-stack-sm">Duration</th>
+<th class="py-2 px-stack-sm">Branch / Commit</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="border-b border-[#1E293B] hover:bg-[#1E293B]/50 transition-colors group cursor-pointer border-l-2 border-l-transparent hover:border-l-error">
+<td class="py-2 px-stack-sm text-center">
+<div class="inline-flex items-center justify-center w-6 h-6 rounded bg-error/20 border border-error/30 text-error">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</div>
+</td>
+<td class="py-2 px-stack-sm text-on-surface-variant">10m ago</td>
+<td class="py-2 px-stack-sm font-code-sm">5m 01s</td>
+<td class="py-2 px-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">call_split</span>
+<span>main</span>
+<span class="font-code-sm text-outline-variant">#a7b8c9d</span>
+<span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-auto">open_in_new</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-[#1E293B] hover:bg-[#1E293B]/50 transition-colors group cursor-pointer border-l-2 border-l-transparent hover:border-l-primary">
+<td class="py-2 px-stack-sm text-center">
+<div class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary/20 border border-primary/30 text-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</td>
+<td class="py-2 px-stack-sm text-on-surface-variant">2h ago</td>
+<td class="py-2 px-stack-sm font-code-sm">2m 34s</td>
+<td class="py-2 px-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">call_split</span>
+<span>feat/oauth-retry</span>
+<span class="font-code-sm text-outline-variant">#f1e2d3c</span>
+<span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-auto">open_in_new</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-[#1E293B] hover:bg-[#1E293B]/50 transition-colors group cursor-pointer border-l-2 border-l-transparent hover:border-l-primary">
+<td class="py-2 px-stack-sm text-center">
+<div class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary/20 border border-primary/30 text-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</td>
+<td class="py-2 px-stack-sm text-on-surface-variant">5h ago</td>
+<td class="py-2 px-stack-sm font-code-sm">2m 45s</td>
+<td class="py-2 px-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">call_split</span>
+<span>main</span>
+<span class="font-code-sm text-outline-variant">#9b8c7d6</span>
+<span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-auto">open_in_new</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#1E293B]/50 transition-colors group cursor-pointer border-l-2 border-l-transparent hover:border-l-tertiary">
+<td class="py-2 px-stack-sm text-center">
+<div class="inline-flex items-center justify-center w-6 h-6 rounded bg-tertiary/20 border border-tertiary/30 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+</div>
+</td>
+<td class="py-2 px-stack-sm text-on-surface-variant">Yesterday</td>
+<td class="py-2 px-stack-sm font-code-sm">4m 12s</td>
+<td class="py-2 px-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">call_split</span>
+<span>main</span>
+<span class="font-code-sm text-outline-variant">#1a2b3c4</span>
+<span class="material-symbols-outlined text-[14px] text-primary opacity-0 group-hover:opacity-100 transition-opacity ml-auto">open_in_new</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Fixture Dependencies List -->
+<div class="bg-[#0F172A] border border-[#1E293B] rounded-lg flex flex-col">
+<div class="p-stack-md border-b border-[#1E293B] bg-surface-dim/50 flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">settings_input_component</span>
+                            Fixture Dependencies
+                        </h3>
+</div>
+<div class="p-stack-sm flex-1 overflow-y-auto">
+<div class="space-y-2">
+<!-- Dependency Item 1 -->
+<div class="p-stack-sm border border-[#1E293B] rounded bg-surface-container-lowest flex items-start gap-3 hover:border-outline-variant transition-colors">
+<div class="mt-0.5 text-outline">
+<span class="material-symbols-outlined text-[18px]">dns</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-code-sm text-on-surface">mock-oauth-server:latest</span>
+<span class="text-[10px] bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant border border-outline-variant">Shared (14 tests)</span>
+</div>
+<p class="text-body-sm text-on-surface-variant text-[11px] leading-tight">Simulates Google/GitHub OAuth responses. Known to be slow to start under parallel execution.</p>
+</div>
+</div>
+<!-- Dependency Item 2 -->
+<div class="p-stack-sm border border-[#1E293B] rounded bg-surface-container-lowest flex items-start gap-3 hover:border-outline-variant transition-colors">
+<div class="mt-0.5 text-outline">
+<span class="material-symbols-outlined text-[18px]">storage</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-code-sm text-on-surface">postgres-test-db:15-alpine</span>
+<span class="text-[10px] bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant border border-outline-variant">Dedicated</span>
+</div>
+<p class="text-body-sm text-on-surface-variant text-[11px] leading-tight">Ephemeral DB for session storage verification. Truncated before each sub-test.</p>
+</div>
+</div>
+<!-- Dependency Item 3 -->
+<div class="p-stack-sm border border-[#1E293B] rounded bg-surface-container-lowest flex items-start gap-3 hover:border-outline-variant transition-colors">
+<div class="mt-0.5 text-outline">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-code-sm text-on-surface">redis-cache:7-alpine</span>
+<span class="text-[10px] bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant border border-outline-variant">Shared (52 tests)</span>
+</div>
+<p class="text-body-sm text-on-surface-variant text-[11px] leading-tight">Rate limiting and session caching dependency.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
